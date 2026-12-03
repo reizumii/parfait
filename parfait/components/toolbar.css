@@ -141,7 +141,6 @@ toolbar .toolbaritem-combined-buttons {
   #urlbar-container {
     z-index: 4 !important;
   }
-
   /* menu bar */
   #toolbar-menubar:not([inactive]) {
     position: fixed;
@@ -156,7 +155,9 @@ toolbar .toolbaritem-combined-buttons {
     z-index: 5;
     --inactive-titlebar-opacity: 1;
   }
-
+  #PersonalToolbar {
+    padding-block-end: calc(var(--pf-navbar-padding-block) - 1px) !important;
+  }
   /* unified sidebar: floating bookmarks toolbar */
   @media -moz-pref("parfait.layout.unified-sidebar") {
     #navigator-toolbox[tabs-hidden] > #PersonalToolbar {
@@ -167,10 +168,10 @@ toolbar .toolbaritem-combined-buttons {
       bottom: var(--pf-separation);
       transform: translateY(calc(100% + var(--pf-separation)));
       height: calc(var(--pf-toolbarbutton-width) + 8px);
-      padding: 4px !important;
+      padding: var(--bookmark-block-padding) !important;
       background-color: var(--pf-panel-background-color) !important;
       border-radius: var(--pf-browser-border-radius);
-      outline: 1px solid var(--pf-border-color-light);
+      outline: 0.5px solid var(--pf-border-color-light);
       box-shadow: var(--pf-box-shadow-md);
       overflow: unset !important;
       opacity: 0 !important;
