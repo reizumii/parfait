@@ -52,6 +52,9 @@
 #alltabs-button {
   list-style-image: var(--pf-icon-tabs) !important;
 }
+#print-button {
+  list-style-image: var(--pf-icon-print) !important;
+}
 #send-tab-button {
   list-style-image: var(--pf-icon-send-tab) !important;
 }
