@@ -332,6 +332,7 @@
 }
 /* urlbar buttons */
 .urlbar-icon,
+#urlbar-zoom-button,
 #identity-box,
 #trust-icon-container {
   color: var(--toolbarbutton-icon-fill) !important;
@@ -379,7 +380,24 @@
 /* ui: zoom */
 #urlbar-zoom-button {
   height: var(--urlbar-basic-component-size);
+  font-weight: 700;
   order: 98 !important;
+  animation: none !important;
+
+  #urlbar[popover-open] & {
+    list-style-image: var(--pf-icon-reset-zoom);
+    width: var(--urlbar-basic-component-size);
+    padding: 0 !important;
+
+    .toolbarbutton-icon {
+      display: flex !important;
+      fill: currentColor !important;
+      fill-opacity: var(--urlbar-icon-fill-opacity) !important;
+      -moz-context-properties: fill, fill-opacity !important;
+    }
+    .toolbarbutton-text { display: none !important; }
+  }
+  &:not(:hover) { background-color: transparent !important; }
 }
 /* search mode switcher */
 .searchmode-switcher {
