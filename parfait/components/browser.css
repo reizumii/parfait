@@ -88,26 +88,27 @@
       margin: 0 !important;
       overflow: unset !important;
 
-      &[column="1"]::after {
+      &[column="1"]::before {
         content: "";
+        position: absolute;
+        left: calc(-1px - (var(--pf-split-resize-padding) / 2));
+        top: calc(50% - (96px / 2));
         width: 2px;
         height: 96px;
         background-color: transparent;
         border-radius: var(--border-radius-circle);
-        position: absolute;
-        left: calc(-1px - (var(--pf-split-resize-padding) / 2));
-        top: calc(50% - (96px / 2));
         pointer-events: none;
         transition: background-color var(--pf-ts-15);
       }
       &.deck-selected > .browserContainer {
         outline: 2px solid var(--pf-split-border-color, var(--pf-accent-color)) !important;
       }
+      &.deck-selected::after { content: none !important; }
     }
-    .split-view-splitter:hover ~ .split-view-panel[column="1"]::after {
+    .split-view-splitter:hover ~ .split-view-panel[column="1"]::before {
       background-color: light-dark(var(--color-black-alpha-30), var(--color-white-alpha-20));
     }
-    split-view-footer { display: none !important; }
+    address-footer { display: none !important; }
   }
 }
 
