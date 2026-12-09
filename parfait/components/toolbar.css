@@ -50,8 +50,12 @@ toolbar .toolbaritem-combined-buttons {
   max-width: unset !important;
 }
 .private-browsing-indicator-with-label,
+#TabsToolbar > .private-browsing-indicator-button,
 #fxa-avatar-label {
   display: none;
+}
+:root[privatebrowsingmode="temporary"] #nav-bar > .private-browsing-indicator-button {
+  display: flex !important;
 }
 
 /* toolbar */
@@ -80,9 +84,11 @@ toolbar .toolbaritem-combined-buttons {
 #PanelUI-menu-button {
   margin-inline: var(--pf-toolbarbutton-gap) var(--pf-separation) !important;
 }
+#nav-bar > .private-browsing-indicator-button,
 #nav-bar-overflow-button {
   margin-inline-start: var(--pf-toolbarbutton-gap) !important;
 }
+#PanelUI-button { order: 1; }
 
 /* hide sidebar active state */
 #navigator-toolbox[tabs-hidden] #sidebar-button[checked]:not(:hover) {
