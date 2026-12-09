@@ -212,3 +212,13 @@
   --pf-easing-sidebar: cubic-bezier(0.125, 1.125, 0.25, 1.0125);
   --pf-easing-folder: cubic-bezier(0.42, 0, 0, 1);
 }
+
+/* skip animations */
+@property --pf-ts-skip {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes pf-ts-skip {
+  to { --pf-ts-skip: 1; }
+}

@@ -474,8 +474,8 @@ sidebar-main {
     /* modern problems require modern solutions */
     #urlbar:not([popover-open]),
     #urlbar-container::before {
-      transition: transform calc(var(--pf-ts-fs) * var(--pf-fl-ub)) var(--pf-easing-sidebar) calc(var(--pf-fl-delay) * var(--pf-fl-ub));
-      animation: pf-urlbar-skip 0.001s step-end forwards;
+      transition: transform calc(var(--pf-ts-fs) * var(--pf-ts-skip)) var(--pf-easing-sidebar) calc(var(--pf-fl-delay) * var(--pf-ts-skip));
+      animation: pf-ts-skip 0.001s step-end forwards;
     }
     #urlbar:not([popover-open]),
     #urlbar-container::before {
@@ -493,12 +493,4 @@ sidebar-main {
     /* reason for #urlbar[noresults][usertyping]:not([open]) hack
     inconsistent urlbar state when switching to @tabs/@history/@bookmarks/@actions search so show the sidebar instead ^^' */
   }
-}
-@property --pf-fl-ub {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-@keyframes pf-urlbar-skip {
-  to { --pf-fl-ub: 1; }
 }
