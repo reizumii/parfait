@@ -154,11 +154,3 @@
 .tab-note-icon-overlay {
   list-style-image: var(--pf-icon-note-fill-12) !important;
 }
-
-/* context menu */
-.menu-icon[srcset="chrome://global/skin/icons/link.svg"] {
-  content: var(--pf-icon-link);
-}
-.menu-icon[srcset="chrome://browser/skin/qrcode.svg"] {
-  content: var(--pf-icon-qr-code);
-}
