@@ -438,6 +438,9 @@ toolbarseparator.proton-zap::before {
     opacity: 0;
   }
 }
+#commonDialogWindow {
+  --pf-dialog-symbols: flex;
+}
 button[part="dialog-button"] {
   border: 1px solid var(--pf-border-color) !important;
   border-bottom-width: 2px !important;
@@ -451,7 +454,7 @@ button[part="dialog-button"] {
 
     .button-text::after {
       content: "";
-      display: flex;
+      display: var(--pf-dialog-symbols, none);
       background: color-mix(in srgb, currentColor, transparent 87%);
       border-radius: var(--border-radius-small);
       margin-inline-start: 8px;
