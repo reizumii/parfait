@@ -362,10 +362,6 @@
 #trust-icon-container.insecure:not(:hover, [open]) {
   background-color: transparent !important;
 }
-.button-background[type="muted"] > img[src="chrome://global/skin/icons/search-glass.svg"] {
-  content: var(--pf-icon-search) !important;
-  fill-opacity: 0.7;
-}
 #reader-mode-button[readeractive] {
   order: 96;
 }
@@ -388,15 +384,16 @@
 /* search mode switcher */
 .searchmode-switcher {
   --button-background-color-muted: transparent !important;
-  --button-icon-fill: var(--toolbarbutton-icon-fill);
+  --button-icon-fill: color-mix(in srgb, var(--toolbarbutton-icon-fill) 70%, transparent);
   --button-padding: var(--urlbar-icon-padding) !important;
   --button-border-radius: var(--urlbar-inner-border-radius) !important;
   --space-small: 0;
 
+  .urlbar:not([searchmode]) & {
+    --button-icon-content: var(--pf-icon-search) !important;
+  }
   &:not([open]) {
     --button-background-color-muted-selected: transparent;
   }
 }
-.searchmode-switcher-content {
-  display: none !important;
-}
+.searchmode-switcher-content { display: none !important; }
