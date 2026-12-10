@@ -599,26 +599,21 @@ screenshots-preview {
 /* tab switcher */
 #ctrlTab-panel {
   transition: none !important;
-  appearance: menupopup !important;
-  --panel-background-color: var(--pf-panel-background-color) !important;
+  --panel-background-color: transparent !important;
   --panel-text-color: var(--toolbox-text-color) !important;
-  --panel-border-color: var(--pf-border-color) !important;
-  --panel-border-radius: calc(var(--pf-border-radius-md) + 8px) !important;
+  --panel-border-color: transparent !important;
   --panel-box-shadow: none !important;
   --panel-box-shadow-margin: 0 !important;
-  --panel-padding: 0 !important;
-
-  @media (-moz-windows-mica-popups) {
-    --panel-background-color: var(--pf-panel-background-color-alpha) !important;
-    --panel-border-color: transparent !important;
-    --panel-border-radius: 0 !important;
-  }
+  --panel-padding: 20px 0 !important;
 }
 #ctrlTab-previews {
-  margin-inline: 6px;
-}
-.ctrlTab-preview {
-  padding-block: 12px !important;
+  margin-inline: auto !important;
+  padding: 12px;
+  column-gap: 4px;
+  background-color: light-dark(var(--color-white), var(--color-gray-80));
+  outline: 1px solid var(--pf-border-color-light);
+  box-shadow: var(--pf-box-shadow-md);
+  border-radius: calc(var(--pf-border-radius-md) + 6px) !important;
 }
 .ctrlTab-preview,
 #ctrlTab-showAll {
@@ -636,10 +631,12 @@ screenshots-preview {
   border-radius: var(--pf-border-radius-md) !important;
 
   .ctrlTab-preview:focus & {
-    background-color: var(--pf-toolbarbutton-background-color-active) !important;
+    background-color: var(--pf-toolbarbutton-background-color-hover) !important;
   }
 }
 .ctrlTab-canvas {
+  width: 176px;
+  height: 110px;
   grid-column: 1 / -1;
   outline: 1px solid var(--pf-border-color-light) !important;
   border-radius: var(--pf-border-radius-sm);
@@ -651,6 +648,13 @@ screenshots-preview {
     fill: var(--toolbarbutton-icon-fill);
     fill-opacity: 0.25;
     -moz-context-properties: fill, fill-opacity;
+  }
+  & > :is(img, canvas) {
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    object-fit: cover;
   }
 }
 .ctrlTab-favicon {
