@@ -163,6 +163,7 @@ sidebar-main {
 }
 .tools-and-extensions {
   --button-size-icon: var(--pf-toolbarbutton-width);
+  --button-min-height: var(--button-size-icon);
 }
 @media -moz-pref("sidebar.verticalTabs") {
   .tools-and-extensions {

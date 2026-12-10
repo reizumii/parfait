@@ -226,13 +226,12 @@ toolbar .toolbaritem-combined-buttons {
     }
     #TabsToolbar {
       position: absolute;
-      position-anchor: --pf-urlbar;
-      left: calc(anchor(right) + var(--urlbar-margin-inline));
-      right: anchor(--pf-navbar left);
+      left: calc(anchor(--pf-urlbar right) + var(--urlbar-margin-inline));
+      right: calc(anchor(--pf-navbar left) + var(--pf-toolbarbutton-gap));
+      align-items: center;
     }
     #TabsToolbar-customization-target {
       align-items: center;
-      margin-inline-end: var(--pf-toolbarbutton-gap);
       gap: var(--pf-toolbarbutton-gap);
     }
     .titlebar-spacer,

@@ -9,9 +9,6 @@
   --toolbox-background-image: none !important;
   --toolbox-background-gradient: none !important;
 
-  #browser {
-    --toolbar-background-color: transparent;
-  }
   &[sidebar-expand-on-hover] #sidebar-container:not([sidebar-launcher-expanded], [sidebar-ongoing-animations]) {
     background: none !important;
   }
@@ -44,6 +41,9 @@
     appearance: -moz-sidebar !important;
   }
 }
+#browser {
+  --toolbar-background-color: transparent;
+}
 
 /* lwt theme */
 :root[lwtheme] {
@@ -59,7 +59,7 @@
     margin-inline-end: var(--pf-browser-padding) !important;
     margin-block-end: var(--pf-browser-padding) !important;
   }
-  #navigator-toolbox:not([tabs-hidden]) ~ #browser > #tabbrowser-tabbox:not([sidebar-shown]) {
+  #navigator-toolbox:not([tabs-hidden]) ~ #browser > #sidebar-container[hidden] ~ #tabbrowser-tabbox {
     margin-inline: var(--pf-browser-padding) !important;
   }
   .browserContainer {
