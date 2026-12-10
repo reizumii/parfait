@@ -173,7 +173,7 @@ toolbar .toolbaritem-combined-buttons {
       right: calc(anchor(right) + var(--pf-bookmarks-margin));
       bottom: var(--pf-separation);
       transform: translateY(calc(100% + var(--pf-separation)));
-      height: calc(var(--pf-toolbarbutton-width) + 8px);
+      height: calc(var(--pf-toolbarbutton-width) + (var(--bookmark-block-padding) * 2));
       padding: var(--bookmark-block-padding) !important;
       background-color: var(--pf-panel-background-color) !important;
       border-radius: var(--pf-browser-border-radius);
@@ -185,9 +185,6 @@ toolbar .toolbaritem-combined-buttons {
       transition: transform var(--pf-ts-25) var(--pf-ts-25), opacity var(--pf-ts-25) var(--pf-ts-25) !important;
       --pf-bookmarks-margin: calc(var(--pf-separation) * var(--pf-borderless, 0));
 
-      &:has(#personal-toolbar-empty:not([hidden])) {
-        visibility: hidden;
-      }
       &:hover,
       &:has(.bookmark-item:active, :is(.bookmark-item[type="menu"], #PlacesChevron)[open]) {
         opacity: 1 !important;
@@ -196,10 +193,10 @@ toolbar .toolbaritem-combined-buttons {
       &::before {
         content: "";
         position: absolute;
-        inset-inline: 0;
-        inset-block: calc(var(--pf-browser-separation) * -1);
+        inset: calc(var(--pf-browser-separation) * -1) 0;
         z-index: -1;
       }
+      &:has(#personal-toolbar-empty:not([hidden])) { visibility: hidden; }
     }
   }
 }
