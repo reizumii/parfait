@@ -8,10 +8,6 @@
   :root:not([popup-window], [mini-window], [taskbartab]) {
     --pf-unified-sidebar: 1;
 
-    &:not([inDOMFullscreen]) :is(#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter, .browserStack) {
-      transition: margin-top var(--pf-ts-25);
-      transition-delay: calc((var(--pf-navbar-delay) * (1 - var(--pf-navbar-hover, 0))) * var(--pf-unified-sidebar)) !important;
-    }
     &:has(#sidebar-container:not([sidebar-launcher-expanded])) {
       @media not -moz-pref("sidebar.visibility", "hide-sidebar") {
         --pf-unified-sidebar: 0;
@@ -22,8 +18,12 @@
     }
     /* us: auto hide navbar */
     @container style(--pf-unified-sidebar: 1) {
-      :is(#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter) {
-        margin-top: calc(var(--pf-navbar-margin) * (1 - var(--pf-navbar-hover, 1))) !important;
+      &:not([inDOMFullscreen]) :is(#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter, .browserStack) {
+        transition: margin-top calc(var(--pf-ts-25) * var(--pf-ts-skip)) calc(var(--pf-navbar-delay) * var(--pf-ts-skip));
+        animation: pf-ts-skip 0.001s step-end forwards;
+      }
+      &:not([inDOMFullscreen]) :is(#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter) {
+        margin-top: calc(var(--pf-navbar-margin) * (1 - var(--pf-navbar-hover, 0))) !important;
       }
       @media not ((-moz-platform: macos) or -moz-pref("parfait.traffic-lights.enabled")) {
         &:has(#nav-bar > .titlebar-buttonbox-container:hover) :is(#nav-bar, #browser) {
@@ -35,8 +35,7 @@
         --pf-navbar-hover: 1;
       }
       &:has(:is(#nav-bar > .titlebar-buttonbox-container, #urlbar, #sidebar-button, #back-button, #forward-button, #stop-reload-button,
-        #vertical-spacer):hover) :is(#nav-bar, #browser),
-      &:not([inDOMFullscreen]) :is(#nav-bar, #browser) {
+      #vertical-spacer):hover) :is(#nav-bar, #browser) {
         --pf-navbar-hover: 0;
       }
       /* us: seamless top bar */
@@ -51,13 +50,13 @@
         & > :not(#nav-bar-customization-target),
         #stop-reload-button ~ :not(#urlbar-container) {
           opacity: var(--pf-navbar-hover, 0);
-          transition: opacity var(--pf-ts-15) calc(var(--pf-navbar-delay) * (1 - var(--pf-navbar-hover, 0)));
+          transition: opacity var(--pf-ts-15) var(--pf-navbar-delay);
         }
       }
       /* us: borderless navbar trigger area */
       #nav-bar::before {
         content: "";
-        height: calc(var(--pf-navbar-trigger-height) * var(--pf-borderless, 0));
+        height: max(2px, calc(var(--pf-navbar-trigger-height) * var(--pf-borderless, 0)));
         position: fixed;
         position-anchor: --pf-browser;
         top: anchor(top);
