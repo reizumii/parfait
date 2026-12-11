@@ -349,11 +349,27 @@ toolbarseparator.proton-zap::before {
 .optin-heading-icon { display: none; }
 
 /* tabs list */
-.all-tabs-mute-button[soundplaying] {
-  list-style-image: var(--pf-icon-audio-fill-12) !important;
+.all-tabs-button > .toolbarbutton-text {
+  padding-inline-start: var(--space-medium) !important;
 }
-.all-tabs-mute-button[muted] {
-  list-style-image: var(--pf-icon-audio-mute-fill-12) !important;
+.all-tabs-button:not(.all-tabs-group-button) > .toolbarbutton-icon {
+  border-radius: var(--pf-favicon-border-radius);
+}
+.all-tabs-item:not(.all-tabs-group-item) {
+  &:hover {
+    background-color: var(--button-background-color-menu-hover);
+  }
+  .all-tabs-button { background-color: transparent !important; }
+}
+.all-tabs-item:not(:hover) > .all-tabs-close-button {
+  visibility: collapse;
+}
+.all-tabs-close-button {
+  list-style-image: url("resource://content-accessible/close-12.svg") !important;
+}
+.all-tabs-mute-button {
+  &[soundplaying] { list-style-image: var(--pf-icon-audio-fill-12) !important; }
+  &[muted] { list-style-image: var(--pf-icon-audio-mute-fill-12) !important; }
 }
 .tab-group-icon {
   list-style-image: var(--menuitem-icon) !important;
