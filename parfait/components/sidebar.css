@@ -79,7 +79,7 @@
   /* main sidebar */
   #sidebar-container[sidebar-launcher-expanded] {
     width: var(--pf-unified-sidebar-width) !important;
-    margin-top: calc(var(--pf-sidebar-margin) * var(--pf-unified-sidebar));
+    padding-top: calc(var(--pf-sidebar-margin) * var(--pf-unified-sidebar));
     transition: width var(--pf-ts-25), transform var(--pf-ts-25) !important;
 
     #vertical-tabs {
@@ -200,11 +200,11 @@ sidebar-main {
 @media -moz-pref("sidebar.verticalTabs") and -moz-pref("sidebar.visibility", "hide-sidebar") {
   :root:active-view-transition-type(launcher-hide, launcher-enter) #sidebar-container {
     background: none !important;
+    backdrop-filter: none !important;
     transition: unset !important;
   }
-  #sidebar-container:hover,
-  #sidebar-container:hover ~ #tabbrowser-tabbox {
-    view-transition-name: none !important;
+  :root:active-view-transition-type(launcher-hide) :is(#nav-bar, #sidebar-container) {
+    --pf-fl-hover: 0 !important;
   }
   :is(#nav-bar, #sidebar-container) {
     --pf-fl-sidebar-width: calc((var(--pf-unified-sidebar-width) + var(--pf-separation)) * (1 - var(--pf-fl-hover, 0)));
@@ -259,11 +259,6 @@ sidebar-main {
     }
     &:has(#sidebar-container:hover, .tabbrowser-tab[multiselected]:not([selected]), .tab-drop-indicator:not([hidden]), #tabbrowser-tabs[movingtab], #tabs-newtab-button[open], :is(#new-tab-button-popup, #tabContextMenu):hover, :is(#tabNotePanel, .tab-group-editor-panel, :is(#tab-note-preview-panel, #tabgroup-preview-panel)[animate="open"])[panelopen]) :is(#nav-bar, #sidebar-container) {
       --pf-fl-hover: 1;
-    }
-    &:active-view-transition-type(launcher-hide) #sidebar-container {
-      top: var(--pf-fl-sidebar-offset);
-      bottom: 0;
-      padding-top: 0;
     }
     /* fs: separation */
     &:not([inDOMFullscreen]) #tabbrowser-tabbox:not([sidebar-panel-open]) {

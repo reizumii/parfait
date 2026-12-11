@@ -30,6 +30,10 @@
   --urlbarview-background-color-selected: var(--pf-toolbarbutton-background-color-active) !important;
   --background-color-overlay: var(--color-black-alpha-20) !important;
 
+  /* animations */
+  --sidebar-motion-duration-exit: 0.15s !important;
+  --sidebar-motion-duration-enter: 0.12s !important;
+
   /* no theme */
   &:not([lwtheme]) {
     --color-accent-primary: var(--pf-accent-primary-color) !important;
