@@ -7,6 +7,7 @@
 @import "../icons/icons.css";
 
 :root {
+  --pf-icon-avatar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='context-fill' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill-opacity='.15'/%3E%3Cpath fill-opacity='.75' d='M7.999 9c1.018 0 1.951.076 2.784.19.636.087 1.161.47 1.456.997.174.31.133.71-.083.992A5.22 5.22 0 0 1 8 13.25l-.001.001a5.22 5.22 0 0 1-4.156-2.071.92.92 0 0 1-.083-.992 1.97 1.97 0 0 1 1.455-.998C6.049 9.076 6.98 9 7.999 9M8 3.75a2 2 0 0 1 2 2.001 2.003 2.003 0 0 1-3.419 1.418A2.004 2.004 0 0 1 8 3.75'/%3E%3C/svg%3E");
   --pf-icon-square: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='context-fill' fill-opacity='context-fill-opacity' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E");
   --pf-icon-hl-tab-group: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='context-fill' fill-opacity='context-fill-opacity' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' stroke='context-stroke' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
 
@@ -29,6 +30,10 @@
 
   /* ^^ */
   --pf-icon-miitan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='43' fill='context-fill' fill-opacity='context-fill-opacity' viewBox='0 0 38 43'%3E%3Cpath d='M8.594 0a5.415 5.415 0 0 1 5.119 3.651l3.919 11.376Q18.31 15.001 19 15q.418.001.832.01l1.783-8.548a5.61 5.61 0 0 1 5.93-4.443q.222-.02.451-.019c1.288 0 2.529.487 3.473 1.363l3.008 2.794c3.328 3.09 1.256 8.605-3.185 8.834l-.503 2.407C35.182 19.608 38 23.398 38 29c0 7.732-4.507 14-19 14S0 36.732 0 29c0-5.523 2.74-9.286 7.026-11.508L3.474 7.18C2.262 3.663 4.874 0 8.594 0M19 24c-8.284 0-15 2.591-15 8.5C4 37.194 7.558 41 19 41s15-3.806 15-8.5c0-5.909-6.716-8.5-15-8.5' clip-rule='evenodd'/%3E%3Cpath d='M21.031 32.414a.751.751 0 0 1 .938 1.172L20.2 35l1.768 1.414a.75.75 0 0 1-.938 1.172L19 35.961l-2.032 1.625a.75.75 0 0 1-.938-1.172L17.8 35l-1.768-1.414a.751.751 0 0 1 .938-1.172L19 34.04zM11 28.5c.333 0 .696.203.998.656.3.45.502 1.1.502 1.844 0 .743-.202 1.394-.502 1.844-.302.453-.665.656-.998.656s-.696-.203-.998-.656c-.3-.45-.502-1.1-.502-1.844 0-.743.202-1.394.502-1.844.302-.453.665-.656.998-.656m16 0c.333 0 .696.203.998.656.3.45.502 1.1.502 1.844 0 .743-.202 1.394-.502 1.844-.302.453-.665.656-.998.656s-.696-.203-.998-.656c-.3-.45-.502-1.1-.502-1.844 0-.743.202-1.394.502-1.844.302-.453.665-.656.998-.656'/%3E%3C/svg%3E");
+
+  &[fxastatus="not_configured"] {
+    --avatar-image-url: var(--pf-icon-avatar) !important;
+  }
 }
 /* browser icon */
 .tab-icon-image[src="chrome://branding/content/icon32.png"] {

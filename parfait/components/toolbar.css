@@ -38,9 +38,10 @@ toolbar .toolbarbutton-1:not(#PlacesChevron, .toolbarbutton-combined-buttons-dro
     }
   }
 }
-:root[fxastatus="signedin"] #fxa-avatar-image {
-  width: calc(var(--icon-size) + 4px) !important;
-  height: calc(var(--icon-size) + 4px) !important;
+#fxa-avatar-image {
+  width: var(--icon-size-medium) !important;
+  height: var(--icon-size-medium) !important;
+  border-radius: var(--border-radius-circle);
 }
 toolbar .toolbaritem-combined-buttons {
   margin-inline: 0 !important;
