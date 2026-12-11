@@ -9,7 +9,7 @@
 :root {
   /* sizes */
   --pf-tab-height: 36px;
-  --pf-tab-pinned-height: 48px;
+  --pf-tab-pinned-height: 46px;
   --pf-unified-sidebar-width: 240px;
   --pf-navbar-padding-block: 7px;
   --pf-navbar-padding-left: 0px;
@@ -101,7 +101,7 @@
   @media -moz-pref("sidebar.verticalTabs") {
     &[uidensity="compact"] {
       --pf-tab-height: 32px;
-      --pf-tab-pinned-height: 40px;
+      --pf-tab-pinned-height: 36px;
       --pf-urlbar-height: 32px;
     }
     &[uidensity="touch"] { --pf-tab-height: 40px; }

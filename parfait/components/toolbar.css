@@ -6,7 +6,7 @@
 /* toolbar buttons */
 toolbar .toolbarbutton-1,
 findbar toolbarbutton {
-  border-radius: var(--pf-border-radius-sm);
+  border-radius: var(--pf-border-radius-sm) !important;
 }
 toolbar .toolbarbutton-1:not(#PlacesChevron, .toolbarbutton-combined-buttons-dropmarker) {
   min-width: var(--pf-toolbarbutton-width);

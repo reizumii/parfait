@@ -644,7 +644,7 @@ screenshots-preview {
   overflow: clip;
 
   &:has(> .ctrlTab-placeholder) {
-    background: url("chrome://global/skin/icons/defaultFavicon.svg") center / 48px no-repeat;
+    background: url("chrome://global/skin/icons/defaultFavicon.svg") center / 36px no-repeat;
     fill: var(--toolbarbutton-icon-fill);
     fill-opacity: 0.25;
     -moz-context-properties: fill, fill-opacity;
