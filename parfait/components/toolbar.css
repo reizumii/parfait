@@ -59,6 +59,19 @@ toolbar .toolbaritem-combined-buttons {
   display: flex !important;
 }
 
+/* sidebar avatar */
+@media -moz-pref("parfait.toolbar.sidebar-avatar") {
+  moz-button[view="viewCustomizeSidebar"] {
+    --button-icon-content: var(--avatar-image-url);
+    --icon-size: var(--icon-size-medium);
+    --pf-avatar-outline: 0.5px solid light-dark(var(--color-black-alpha-10), var(--color-white-alpha-10));
+  }
+  .button-background > img[src="chrome://global/skin/icons/settings.svg"] {
+    border-radius: var(--border-radius-circle);
+    outline: var(--pf-avatar-outline);
+  }
+}
+
 /* toolbar */
 #navigator-toolbox {
   border-bottom: none !important;

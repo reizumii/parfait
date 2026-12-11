@@ -24,6 +24,9 @@ user_pref("parfait.background.transparent", false);
 /* tabs */
 user_pref("parfait.tabs.groups.fx-colors-on-folders", false);
 
+/* toolbar */
+user_pref("parfait.toolbar.sidebar-avatar", false);
+
 /* layout */
 user_pref("parfait.layout.unified-sidebar", true);
 user_pref("parfait.layout.unified-sidebar.width.preset", 2);
