@@ -36,6 +36,7 @@
   /* urlbar: normal state */
   #urlbar:not([popover-open]) {
     &:hover {
+      --pf-show-urlbar-buttons: 1;
       --urlbar-background-color: var(--pf-toolbarbutton-background-color-hover);
     }
     &:not([focused]) .urlbar-background {
@@ -50,28 +51,35 @@
       left: var(--pf-urlbar-x) !important;
       top: var(--pf-urlbar-y) !important;
       width: calc(var(--pf-unified-sidebar-width) - (var(--pf-separation) * 2));
+
+      :root:has(#sidebar-container:hover) & { --pf-show-urlbar-buttons: 1; }
     }
     /* urlbar items */
     .urlbar-go-button,
+    #taskbar-tabs-button,
     #userContext-label,
     #trust-icon-container:not([open], .insecure),
     #identity-box:not([pageproxystate="invalid"]):not(.notSecure) #identity-icon-box:not([open]),
     #tracking-protection-icon-container:not([open]) {
-      visibility: collapse;
+      visibility: collapse !important;
     }
-    /* page actions */
-    .urlbar-page-action:not([open], #translations-button[translationsactive], #reader-mode-button[readeractive]) {
+    .urlbar-page-action:not(#taskbar-tabs-button, #translations-button[translationsactive], #reader-mode-button[readeractive]) {
       margin-inline-start: calc(var(--urlbar-basic-component-size) * -1) !important;
       opacity: 0;
-      visibility: hidden;
-      transition: margin var(--pf-ts-15), opacity var(--pf-ts-15), visibility 0s var(--pf-ts-15) !important;
+      transition: opacity calc(var(--pf-ts-25) * var(--pf-ts-skip)), margin-inline-start 0s calc(var(--pf-ts-25) * var(--pf-ts-skip)), visibility 0s calc(var(--pf-ts-25) * var(--pf-ts-skip)) !important;
+      animation: pf-ts-skip 0.001s step-end forwards;
 
-      #urlbar:hover & {
+      @container style(--pf-show-urlbar-buttons: 1) {
         margin-inline-start: 0 !important;
         opacity: 1;
         visibility: visible;
-        transition-delay: var(--pf-ts-15) !important;
+        transition: opacity var(--pf-ts-15) !important;
       }
+    }
+    #page-action-buttons:has(.urlbar-page-action[open]) {
+      --pf-show-urlbar-buttons: 1;
+
+      .urlbar-page-action { transition: none !important; }
     }
     /* input box */
     &[pageproxystate="valid"] .urlbar-input-box {

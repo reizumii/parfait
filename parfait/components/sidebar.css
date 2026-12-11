@@ -28,6 +28,7 @@
       @media not ((-moz-platform: macos) or -moz-pref("parfait.traffic-lights.enabled")) {
         &:has(#nav-bar > .titlebar-buttonbox-container:hover) :is(#nav-bar, #browser) {
           --pf-navbar-hover: 1 !important;
+          --pf-show-urlbar-buttons: 0 !important;
         }
       }
       &:has(#nav-bar toolbarbutton:not(#back-button, #forward-button)[open], #searchbar-new .searchmode-switcher[open], #searchbar-new[focused], #nav-bar:hover,
@@ -37,6 +38,7 @@
       &:has(:is(#nav-bar > .titlebar-buttonbox-container, #urlbar, #sidebar-button, #back-button, #forward-button, #stop-reload-button,
       #vertical-spacer):hover) :is(#nav-bar, #browser) {
         --pf-navbar-hover: 0;
+        --pf-show-urlbar-buttons: 1;
       }
       /* us: seamless top bar */
       .browserStack {
