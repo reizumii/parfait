@@ -7,10 +7,11 @@
   :root {
     --pf-accent-color: #b8e;
     --pf-border-color: light-dark(rgba(21, 21, 21, 0.15), rgba(255, 255, 255, 0.125));
-    --pf-border-color-alt: light-dark(rgba(21, 21, 21, 0.075), rgba(255, 255, 255, 0.075));
+    --pf-border-color-light: light-dark(rgba(21, 21, 21, 0.075), rgba(255, 255, 255, 0.075));
     --pf-background-blur: blur(64px);
     --pf-ts-25: 0.25s;
-    --pf-fx-bounce: cubic-bezier(0.125, 1.125, 0.25, 1.0125);
+    --pf-easing-bounce: cubic-bezier(0.125, 1.125, 0.25, 1.0125);
+    --pf-easing-fast: cubic-bezier(0.08, 1.015, 0.08, 1.015);
 
     --pf-element-background-color: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
     --pf-element-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.125)), 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -20,17 +21,18 @@
     --newtab-background-color-secondary: light-dark(rgba(255, 255, 255, 0.75), rgba(21, 21, 21, 0.625)) !important;
     --newtab-overlay-color: rgba(21, 21, 21, 0.5) !important;
     --color-accent-primary: var(--pf-accent-color) !important;
-    --color-accent-primary-hover: color-mix(in srgb, var(--pf-accent-color), #000 10%) !important;
-    --color-accent-primary-active: color-mix(in srgb, var(--pf-accent-color), #000 20%) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--pf-accent-color), var(--color-black) 10%) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--pf-accent-color), var(--color-black) 20%) !important;
     --border-color: var(--pf-border-color) !important;
     --border-color-interactive: var(--pf-border-color) !important;
     --border-radius-small: 8px !important;
     --border-radius-medium: 12px !important;
 
-    --button-background-color: light-dark(rgba(21, 21, 21, 0.125), rgba(255, 255, 255, 0.125)) !important;
-    --button-background-color-hover: light-dark(rgba(21, 21, 21, 0.175), rgba(255, 255, 255, 0.175)) !important;
-    --button-background-color-active: light-dark(rgba(21, 21, 21, 0.2), rgba(255, 255, 255, 0.2)) !important;
-    --button-background-color-menu-active: light-dark(rgba(21, 21, 21, 0.2), rgba(255, 255, 255, 0.2)) !important;
+    --button-background-color: light-dark(rgba(21, 21, 21, 0.075), rgba(255, 255, 255, 0.125)) !important;
+    --button-background-color-hover: light-dark(rgba(21, 21, 21, 0.09), rgba(255, 255, 255, 0.15)) !important;
+    --button-background-color-active: light-dark(rgba(21, 21, 21, 0.125), rgba(255, 255, 255, 0.2)) !important;
+    --button-background-color-menu-hover: var(--button-background-color-hover) !important;
+    --button-background-color-menu-active: var(--button-background-color-active) !important;
     --button-font-size: 14px !important;
     --button-font-weight: 500 !important;
     --button-border: none !important;
@@ -166,6 +168,7 @@
       border-radius: 0 !important;
     }
   }
+  .top-site-outer.active .tile,
   .top-site-outer .tile:hover {
     outline: 4px solid var(--pf-border-color) !important;
     transition: transform var(--pf-ts-25) !important;
@@ -196,34 +199,27 @@
     color-scheme: revert !important;
   }
   /* context menu */
-  .context-menu {
-    padding: 4px;
-    backdrop-filter: var(--pf-background-blur);
-    box-shadow: var(--pf-element-shadow) !important;
+  panel-list {
     color-scheme: revert !important;
+    --panel-list-padding-block: 4px !important;
+    --panel-list-border-color: transparent !important;
+    --panel-list-border-radius: var(--border-radius-small) !important;
+    --panel-list-box-shadow: var(--pf-element-shadow) !important;
+    --panel-separator-color: var(--pf-border-color) !important;
   }
-  .context-menu > ul {
-    padding: 0 !important;
-  }
-  .context-menu > ul > li {
-    font-size: 14px !important;
-  }
-  .context-menu > ul > li > a,
-  .context-menu > ul > li > button {
-    border-radius: 4px !important;
-  }
-  .context-menu > ul > li.separator {
-    width: calc(100% - 20px) !important;
-    margin-inline: 10px !important;
+  panel-item {
+    --panel-item-button-border-radius: 4px !important;
+    --panel-item-button-margin: 0 4px !important;
+    --panel-item-button-padding: 4px 16px !important;
   }
   /* customize new tab */
   .button-background:has(img[src="chrome://global/skin/icons/edit-outline.svg"]) {
     background-color: var(--pf-element-background-color) !important;
     padding: 0.5rem !important;
-    border-radius: var(--border-radius-circle) !important;
     box-shadow: var(--pf-element-shadow) !important;
     backdrop-filter: var(--pf-element-filter);
-    transition: scale var(--pf-ts-25) var(--pf-fx-bounce) !important;
+    transition: scale var(--pf-ts-25) var(--pf-easing-bounce) !important;
+    --button-border-radius: var(--border-radius-circle);
     --button-icon-fill: var(--newtab-text-primary-color);
     --button-border: none;
 
@@ -233,54 +229,46 @@
     &  > label { display: none; }
   }
   .customize-menu {
-    width: 450px !important;
+    width: var(--customize-menu-width) !important;
     height: fit-content !important;
     min-height: unset !important;
-    inset-block: auto 20px !important;
-    inset-inline: auto 20px !important;
+    inset-block: auto var(--customize-menu-margin) !important;
+    inset-inline: auto var(--customize-menu-margin) !important;
     padding-block-end: 0 !important;
     border-radius: var(--border-radius-medium) !important;
     box-shadow: var(--pf-element-shadow) !important;
     background: var(--newtab-background-color-secondary) !important;
     backdrop-filter: var(--pf-background-blur);
-    transition: transform var(--pf-ts-25);
-    transition-timing-function: var(--pf-fx-bounce) !important;
+    transition-timing-function: var(--pf-easing-bounce) !important;
     transform: scale(0) !important;
     transform-origin: bottom right;
+    --customize-menu-width: 450px;
+    --customize-menu-margin: 20px;
   }
-  .customize-menu:is(.customize-animate-enter-active, .customize-animate-enter-done),
-  .customize-menu-animate-wrapper:is(.customize-animate-enter-active, .customize-animate-enter-done) {
+  .customize-menu:is(.customize-animate-enter-active, .customize-animate-enter-done) {
     transform: scale(1) !important;
   }
   .home-section {
     height: 100%;
-    padding: 20px !important;
-    grid-row-gap: 20px !important;
+    padding: var(--customize-menu-margin) !important;
+    grid-row-gap: var(--customize-menu-margin) !important;
   }
   .home-section .divider {
-    margin-inline: -20px !important;
-    --border-color: var(--pf-border-color-alt);
+    margin-inline: calc(var(--customize-menu-margin) * -1) !important;
+    --border-color: var(--pf-border-color-light);
+  }
+  .arrow-button {
+    margin-inline-end: var(--space-large) !important;
+    --button-border-radius: var(--border-radius-circle);
+  }
+  .arrow-button + h2 {
+    font-size: 20px !important;
+    font-weight: 600 !important;
   }
   .close-button-wrapper {
     display: none;
   }
-  .button-background:has(img[src="chrome://global/skin/icons/shaft-arrow-left.svg"]) {
-    background-color: transparent !important;
-    gap: 1rem !important;
-    --button-padding: 0;
-
-    & > img {
-      background-color: var(--button-background-color-ghost);
-      border-radius: var(--border-radius-circle);
-      padding: 0.5rem;
-    }
-    & > label {
-      font-size: 20px;
-      font-weight: 600;
-    }
-  }
   /* cnt: sections */
-  #wallpapers-section,
   #shortcuts-section,
   #widgets-section {
     margin-block: 0 !important;
@@ -289,23 +277,21 @@
     display: none !important;
   }
   .customize-menu-content {
-    padding-block-end: 20px;
+    padding-block-end: var(--customize-menu-margin);
     overflow-x: visible !important;
     overflow-y: clip !important;
-    transition: transform var(--pf-ts-25);
+    transition: transform var(--pf-ts-25) var(--pf-easing-fast);
   }
   .customize-menu-content.subpanel-open {
-    transform: translateX(-450px);
+    transform: translateX(calc(var(--customize-menu-width) * -1));
   }
+  .themes-mgmt-panel,
   .category.wallpaper-list,
   .widgets-mgmt-panel {
-    background-color: transparent !important;
-    transform: translateX(450px) !important;
-    transition: transform var(--pf-ts-25);
+    transition: transform var(--pf-ts-25) var(--pf-easing-fast) !important;
   }
-  .customize-menu-content.subpanel-open .category.wallpaper-list,
-  .customize-menu-content.subpanel-open .widgets-mgmt-panel {
-    transform: translateX(450px) !important;
+  .customize-menu-content.subpanel-open :is(.category.wallpaper-list, .widgets-mgmt-panel, .themes-mgmt-panel) {
+    transform: translateX(var(--customize-menu-width)) !important;
   }
   /* cnt: wallpapers */
   .wallpapers-section .category-list,
@@ -334,7 +320,7 @@
   }
   .wallpaper-input {
     height: 100px !important;
-    box-shadow: inset 0 0 0 1px var(--pf-border-color) !important;
+    box-shadow: inset 0 0 0 0.5px var(--pf-border-color) !important;
     transition: filter var(--pf-ts-25);
 
     &.selected {
@@ -348,7 +334,7 @@
       font-weight: 600;
       text-align: left !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-      color: #fff;
+      color: var(--color-white);
       pointer-events: none;
     }
     &.theme-custom-wallpaper {
@@ -359,7 +345,7 @@
     }
   }
   .theme-custom-color-picker {
-    box-shadow: inset 0 0 0 1px var(--pf-border-color) !important;
+    box-shadow: inset 0 0 0 0.5px var(--pf-border-color) !important;
     background-color: transparent !important;
     outline: none !important;
 
@@ -391,13 +377,13 @@
     --box-border-radius-inner: 8px !important;
   }
   .nav-icon {
-    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='context-fill' fill-opacity='context-fill-opacity' viewBox='0 0 12 12'%3E%3Cpath d='M4.12 2a.63.63 0 0 1 .439.172l3.463 3.466v.705L4.557 9.809a.626.626 0 0 1-.884-.887l2.934-2.934-2.933-2.93A.627.627 0 0 1 4.119 2'/%3E%3C/svg%3E");
+    content: url("chrome://global/skin/icons/arrow-right-12.svg");
     --icon-size: 12px;
   }
   /* cnt: more settings */
   .customize-menu-content .manage-settings-footer {
     padding: 8px !important;
-    border-top: 1px solid var(--pf-border-color-alt);
+    border-top: 1px solid var(--pf-border-color-light);
     background: none !important;
 
     &::before { content: none !important; }
@@ -442,7 +428,8 @@
     color-scheme: light dark;
   }
   .select-chevron-icon {
-    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='context-fill' fill-opacity='context-fill-opacity' viewBox='0 0 16 16'%3E%3Cpath d='M7.648 10.53 4.174 7.057a.626.626 0 0 1 .886-.884l2.942 2.943 2.941-2.944a.626.626 0 0 1 .885.885l-3.475 3.474z'/%3E%3C/svg%3E");
+    content: url("chrome://global/skin/icons/arrow-down-12.svg");
+    --icon-size: 12px;
   }
   /* edit shortcut */
   .edit-topsites-wrapper .modal {
@@ -486,6 +473,20 @@
   .fields-and-preview .top-site-outer .top-site-button {
     text-decoration: none !important;
     color-scheme: revert;
+  }
+  /* attribution */
+  .wallpaper-attribution {
+    margin-inline-start: var(--space-xlarge);
+    padding: var(--space-small) var(--space-large) !important;
+    background-color: light-dark(var(--color-white-alpha-50), var(--color-white-alpha-10));
+    backdrop-filter: var(--pf-background-blur);
+    border-radius: var(--border-radius-circle);
+    font-size: 12px !important;
+
+    & > a {
+      font-weight: 600;
+      text-decoration: none;
+    }
   }
   /* widgets */
   .widgets-expand-button {
