@@ -288,6 +288,12 @@ toolbar .toolbaritem-combined-buttons {
       border-inline-start: 1px solid var(--pf-border-color-light) !important;
     }
   }
+  #sidebar-container {
+    -moz-window-dragging: drag;
+  }
+  .actions-list {
+    -moz-window-dragging: no-drag;
+  }
   /* hl: toolbar autohide in fullscreen */
   :root[inFullscreen][fullscreenNavToolboxHidden]:not([inDOMFullscreen]) #navigator-toolbox[style^="margin-top"] {
     margin-top: calc(var(--pf-navbar-margin) - var(--pf-browser-separation)) !important;

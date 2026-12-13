@@ -8,8 +8,8 @@
   :root:not([popup-window], [mini-window], [taskbartab]) {
     --pf-unified-sidebar: 1;
 
-    &:has(#sidebar-container:not([sidebar-launcher-expanded])) {
-      @media not -moz-pref("sidebar.visibility", "hide-sidebar") {
+    @media not -moz-pref("sidebar.visibility", "hide-sidebar") {
+      &:has(#sidebar-container:not([sidebar-launcher-expanded])) {
         --pf-unified-sidebar: 0;
       }
     }
@@ -25,12 +25,6 @@
       &:not([inDOMFullscreen]) :is(#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter) {
         margin-top: calc(var(--pf-navbar-margin) * (1 - var(--pf-navbar-hover, 0))) !important;
       }
-      @media not ((-moz-platform: macos) or -moz-pref("parfait.traffic-lights.enabled")) {
-        &:has(#nav-bar > .titlebar-buttonbox-container:hover) :is(#nav-bar, #browser) {
-          --pf-navbar-hover: 1 !important;
-          --pf-show-urlbar-buttons: 0 !important;
-        }
-      }
       &:has(#nav-bar toolbarbutton:not(#back-button, #forward-button)[open], #searchbar-new .searchmode-switcher[open], #searchbar-new[focused], #nav-bar:hover,
       #downloads-button[notification]:not([hidden])) :where(#nav-bar, #browser) {
         --pf-navbar-hover: 1;
@@ -39,6 +33,12 @@
       #vertical-spacer):hover) :is(#nav-bar, #browser) {
         --pf-navbar-hover: 0;
         --pf-show-urlbar-buttons: 1;
+      }
+      @media not ((-moz-platform: macos) or -moz-pref("parfait.traffic-lights.enabled")) {
+        &:has(#nav-bar > .titlebar-buttonbox-container:hover) :is(#nav-bar, #browser) {
+          --pf-navbar-hover: 1;
+          --pf-show-urlbar-buttons: 0;
+        }
       }
       /* us: seamless top bar */
       .browserStack {
