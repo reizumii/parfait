@@ -156,9 +156,6 @@ toolbarseparator.proton-zap::before {
   --input-text-background-color: var(--pf-input-background-color) !important;
   --input-border-color: var(--pf-border-color) !important;
 }
-@media -moz-pref("sidebar.verticalTabs") and (not -moz-pref("parfait.tabs.groups.fx-colors-on-folders")) {
-  .tab-group-editor-swatches { display: none !important; }
-}
 #tab-group-suggestions-separator {
   margin-block-start: 8px !important;
 }
@@ -373,24 +370,26 @@ toolbarseparator.proton-zap::before {
 }
 .tab-group-icon {
   list-style-image: var(--menuitem-icon) !important;
-  --menuitem-icon: var(--pf-icon-hl-tab-group) !important;
-}
-@media -moz-pref("sidebar.verticalTabs") {
-  .tab-group-icon {
-    list-style-image: var(--menuitem-icon) !important;
-    --menuitem-icon: var(--pf-icon-folder) !important;
-    --menuitem-icon-fill: var(--tab-group-color) !important;
+  --menuitem-icon: var(--pf-icon-row-tab-group-folder) !important;
+  --menuitem-icon-fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
 
-    &:not([class~="all-tabs-group-action-button"], .tab-group-icon-collapsed) {
-      list-style-image: var(--pf-icon-folder-open) !important;
-    }
-    &.tab-group-icon-closed {
-      list-style-image: var(--menuitem-icon) !important;
-      --menuitem-icon: url("chrome://global/skin/icons/folder.svg") !important;
-    }
-    @media not -moz-pref("parfait.tabs.groups.fx-colors-on-folders") {
-      --menuitem-icon-fill: currentColor !important;
-    }
+  &:not([class~="all-tabs-group-action-button"], .tab-group-icon-collapsed) {
+    list-style-image: var(--pf-icon-row-tab-group-folder-open) !important;
+  }
+  &.tab-group-icon-closed {
+    --menuitem-icon: var(--pf-icon-row-tab-group-folder-closed) !important;
+  }
+}
+
+/* tab group list menu */
+.tab-group-row-icon {
+  content: var(--pf-icon-row-tab-group-folder) !important;
+  width: var(--icon-size-small) !important;
+  height: var(--icon-size-small) !important;
+  fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+
+  &.tab-group-icon-closed {
+    content: var(--pf-icon-row-tab-group-folder-closed) !important;
   }
 }
 

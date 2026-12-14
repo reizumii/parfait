@@ -274,14 +274,13 @@ sidebar-main {
     #vertical-tabs {
       width: var(--pf-unified-sidebar-width);
     }
+    #tabbrowser-tabs[orient="vertical"] {
+      --pf-sidebar-expanded: 1;
+    }
     #pinned-tabs-container[orient="vertical"] {
-      margin: calc(var(--tab-margin-block) * -1);
-      padding-inline: calc(var(--pf-separation) - var(--tab-margin-block)) !important;
-      --tab-min-height: var(--pf-tab-pinned-height);
-      --tab-height-with-margin-padding: calc(var(--pf-tab-pinned-height) + (var(--tab-margin-inline-pinned-expanded) * 2));
+      padding-inline: var(--tab-container-margin-inline-pinned-expanded) !important;
 
       .tab-background {
-        --tab-margin-block: var(--tab-margin-inline-pinned-expanded);
         --tab-margin-inline-inner: var(--tab-margin-inline-pinned-expanded);
       }
     }
@@ -292,63 +291,41 @@ sidebar-main {
     #pinned-drop-indicator-text {
       display: flex !important;
     }
+    .tabbrowser-tab[pinned],
     .tab-background {
       width: unset !important;
     }
-    .tabbrowser-tab {
-      max-width: unset !important;
-
-      &[pinned] {
-        width: unset !important;
+    .tabbrowser-tab:not([pinned]) {
+      :is(.tab-throbber, .tab-icon-pending, .tab-icon-image) {
+        margin-inline-end: var(--tab-icon-margin-inline-end);
       }
-      &:not([pinned]) {
-        .tab-label-container {
-          display: flex !important;
-        }
-        .tab-throbber,
-        .tab-icon-pending,
-        &:not([soundplaying], [muted], [activemedia-blocked]) .tab-icon-image {
-          margin-inline-end: var(--tab-icon-margin-inline-end);
-        }
-        .tab-close-button {
-          width: var(--tab-content-button-size) !important;
-          height: var(--tab-content-button-size) !important;
-          margin-inline-end: calc(var(--tab-close-button-padding) / -2) !important;
-          padding: var(--tab-content-button-padding) !important;
-          background: transparent !important;
-          position: unset !important;
-          box-shadow: none !important;
-          outline: none !important;
-          border-radius: var(--pf-border-radius-sm) !important;
+      .tab-close-button {
+        width: var(--tab-content-button-size) !important;
+        height: var(--tab-content-button-size) !important;
+        margin-inline-end: calc(var(--tab-close-button-padding) / -2) !important;
+        padding: var(--tab-content-button-padding) !important;
+        background: transparent !important;
+        position: unset !important;
+        box-shadow: none !important;
+        border-radius: var(--border-radius-small) !important;
 
-          &:hover {
-            background-color: var(--pf-toolbarbutton-background-color-hover) !important;
-          }
-        }
-        .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
-          display: none;
-        }
-        .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]) {
-          display: flex !important;
-          margin-inline-end: var(--tab-icon-margin-inline-end);
-        }
-        .tab-label-container {
-          contain: unset !important;
+        &:hover {
+          background-color: var(--button-background-color-ghost-hover) !important;
         }
       }
+      .tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]),
+      .tab-label-container {
+        display: flex !important;
+      }
+      .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) { display: none; }
     }
     tab-split-view-wrapper {
       align-self: unset !important;
-      grid-template-columns: 1fr 1fr !important;
 
       .tab-content {
         width: unset !important;
-        padding-inline: var(--pf-tab-icon-margin-inline-end) !important;
+        padding-inline: var(--tab-icon-margin-inline-end) !important;
       }
-    }
-    tab-group {
-      --pf-tab-group-indent-1: var(--pf-tab-group-indent);
-      --tab-group-line-thickness: 0;
     }
     .tab-group-label {
       font-size-adjust: unset !important;

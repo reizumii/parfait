@@ -63,7 +63,7 @@ toolbar .toolbaritem-combined-buttons {
 @media -moz-pref("parfait.toolbar.sidebar-avatar") {
   moz-button[view="viewCustomizeSidebar"] {
     --button-icon-content: var(--avatar-image-url);
-    --icon-size: var(--icon-size-medium);
+    --icon-size: var(--icon-size-large);
     --pf-avatar-outline: 0.5px solid light-dark(var(--color-black-alpha-10), var(--color-white-alpha-10));
   }
   .button-background > img[src="chrome://global/skin/icons/settings.svg"] {
@@ -287,6 +287,7 @@ toolbar .toolbaritem-combined-buttons {
     & ~ #scrollbutton-down:not([disabled]) {
       border-inline-start: 1px solid var(--pf-border-color-light) !important;
     }
+    & ~ spacer:is([part="overflow-start-indicator"], [part="overflow-end-indicator"]) { display: none; }
   }
   #sidebar-container {
     -moz-window-dragging: drag;

@@ -3,34 +3,55 @@
   https://github.com/reizumii/parfait
 */
 
-/* tabs layout */
+/* tabs: variables */
 :root {
-  --tab-margin-block: 2px !important;
+  --tab-min-height: var(--pf-tab-height) !important;
+  --tab-margin-block: var(--pf-navbar-padding-block) !important;
+  --tab-margin-block-vertical: 2px !important;
+  --tab-margin-inline-pinned-expanded: calc(var(--tab-margin-block) * 2) !important;
+  --tab-border-radius: var(--pf-border-radius-hl) !important;
+  --tab-background-color-selected: var(--pf-tab-selected-background-color) !important;
+  --tab-box-shadow-selected: var(--pf-tab-selected-box-shadow) !important;
+  --pf-tab-drag-box-shadow-1: 6px 0 0 -2px color-mix(in srgb, var(--tab-background-color-selected), transparent 15%), 6px 0 0 -1px rgba(0, 0, 0, 0.075);
+  --pf-tab-drag-box-shadow-2: 12px 0 0 -4px color-mix(in srgb, var(--tab-background-color-selected), transparent 30%), 12px 0 0 -3px rgba(0, 0, 0, 0.075);
+
+  @media not -moz-pref("sidebar.verticalTabs") {
+    --tab-group-label-size: 28px !important;
+    --tab-group-line-thickness: 1px !important;
+    --tab-group-line-toolbar-border-distance: 2px !important;
+  }
+  @media -moz-pref("sidebar.verticalTabs") {
+    --tab-margin-block: var(--tab-margin-block-vertical) !important;
+    --tab-margin-inline-inner: var(--pf-separation) !important;
+    --tab-border-radius: var(--pf-border-radius-md) !important;
+    --tab-background-width-pinned-expanded: 48px !important;
+    --tab-container-margin-inline-pinned-expanded: calc(var(--tab-margin-block) * 2) !important;
+    --pf-tab-drag-box-shadow-1: 0 6px 0 -2px color-mix(in srgb, var(--tab-background-color-selected), transparent 15%), 0 6px 0 -1px rgba(0, 0, 0, 0.075);
+    --pf-tab-drag-box-shadow-2: 0 12px 0 -4px color-mix(in srgb, var(--tab-background-color-selected), transparent 30%), 0 12px 0 -3px rgba(0, 0, 0, 0.075);
+  }
 }
+
+/* tabs: layout */
 #tabbrowser-tabs {
-  --pf-tab-icon-margin-inline-end: calc((var(--tab-min-height) - var(--icon-size)) / 2);
-  --tab-min-height: var(--pf-tab-height);
-  --tab-icon-margin-inline-end: var(--pf-tab-icon-margin-inline-end) !important;
-  --tab-background-color-selected: var(--pf-tab-selected-background-color);
-  --tab-box-shadow-selected: var(--pf-tab-selected-box-shadow);
+  --tab-icon-margin-inline-end: calc((var(--tab-min-height) - var(--icon-size)) / 2) !important;
 
   /* horizontal layout */
   &[orient="horizontal"] {
-    --tabstrip-min-height: calc(var(--tab-min-height) + (var(--tab-margin-block) * 2));
-    --tab-margin-block: var(--pf-navbar-padding-block);
-    --tab-padding-inline: var(--tab-icon-margin-inline-end) !important;
-    --tab-border-radius: var(--pf-border-radius-hl);
+    --tab-min-width-pref: 100px !important;
 
     .tabbrowser-tab[selected] {
-      --tab-min-width-pref: 150px;
+      --tab-min-width-pref: 200px;
     }
     tab-split-view-wrapper .tabbrowser-tab[selected] {
       --tab-min-width-pref: unset;
     }
-    .tab-background:not([selected]),
-    tab-split-view-wrapper {
+    tab-split-view-wrapper::before,
+    .tab-background:not([selected]) {
       background-color: var(--tab-background-color);
       --tab-background-color: var(--pf-toolbarbutton-background-color-inactive);
+    }
+    .tabbrowser-tab:not([dragtarget]) {
+      transition-timing-function: cubic-bezier(0.26, 0.94, 0.26, 0.94) !important;
     }
     #tabbrowser-arrowscrollbox-periphery {
       margin-inline-start: var(--pf-toolbarbutton-gap);
@@ -40,62 +61,62 @@
   /* vertical layout */
   &[orient="vertical"] {
     width: 100%;
-    grid-gap: var(--tab-margin-block) !important;
-    --tab-collapsed-background-width: var(--pf-tab-height);
-    --tab-margin-inline-inner: var(--pf-separation) !important;
-    --tab-padding-inline: calc(var(--tab-icon-margin-inline-end) + var(--pf-separation)) !important;
-    --tab-border-radius: var(--pf-border-radius-md);
+    gap: var(--tab-margin-block) !important;
+    --tab-padding-block-start: 0px !important;
+    --tab-padding-block-end: 0px !important;
 
+    @media not -moz-pref("sidebar.visibility", "expand-on-hover") {
+      &[expanded] { --pf-sidebar-expanded: 1; }
+    }
     /* vl: new tab button */
-    #tabbrowser-arrowscrollbox:not([overflowing]) #tabbrowser-arrowscrollbox-periphery {
-      margin-block-start: calc(1px + (var(--tab-margin-block) * 2)) !important;
+    #tabbrowser-arrowscrollbox-periphery {
+      margin-block-start: calc(1px + var(--tab-margin-block) * 2);
     }
     &:not([overflow]) #tabs-newtab-button::before {
-      border-top: 1px solid var(--pf-border-color-light);
-      top: calc(-1px - (var(--tab-margin-block) * 2));
+      border-block-start: 1px solid var(--pf-border-color-light);
+      inset-block-start: calc((1px + var(--tab-margin-block) * 2) * -1);
       inset-inline: var(--tab-margin-inline-inner) !important;
       pointer-events: none;
     }
     #vertical-tabs-newtab-button {
-      margin-top: calc(-1px + (var(--tab-margin-block) * 2)) !important;
+      margin-block-start: calc(1px + var(--tab-margin-block)) !important;
 
       &::before {
-        top: calc(-1px - (var(--tab-margin-block) * 2));
-        border-top: 1px solid var(--pf-border-color-light);
+        border-block-start: 1px solid var(--pf-border-color-light);
+        inset-block-start: calc((1px + var(--tab-margin-block) * 2) * -1);
         transition: inset-inline var(--pf-ts-15);
       }
       #tabbrowser-arrowscrollbox[overflowing][scrolledtoend] + &::before {
         inset-inline: var(--tab-margin-inline-inner) !important;
       }
     }
+    .tabbrowser-tab:is([muted], [soundplaying], [activemedia-blocked]) {
+      --tab-icon-margin-inline-end: 4px !important;
+    }
+    .tabbrowser-tab:nth-child(1 of :not([hidden], [pinned])) {
+      padding-block-start: 0 !important;
+    }
     &::after { visibility: collapse; }
   }
 }
-/* tabs overflow */
-scrollbox[orient="vertical"][smoothscroll="true"] {
-  --tab-overflow-fade-start: 0 !important;
-  --tab-overflow-fade-end: 0 !important;
-}
+/* tabs: overflow */
 #tabbrowser-arrowscrollbox[orient="vertical"][overflowing] {
   box-shadow: inset 0 1px 0 var(--pf-border-color-light);
   transition: box-shadow var(--pf-ts-25);
 
   &[scrolledtostart] { box-shadow: none; }
 }
+scrollbox[orient="vertical"][smoothscroll="true"] {
+  --tab-overflow-fade-start: 0px !important;
+  --tab-overflow-fade-end: 0px !important;
+}
 
 /* tabs */
 .tabbrowser-tab {
-  padding-block: 0 !important;
+  --tab-min-width-extra-icons: 0px !important;
 
-  &:not([pinned]) {
-    &[pending] .tab-content {
-      opacity: 0.5;
-    }
-    #tabbrowser-tabs[orient="vertical"]:not([expanded]) & .tab-close-button {
-      top: 1px !important;
-      outline: none !important;
-    }
-    &:not(:hover) .tab-close-button { visibility: collapse !important; }
+  &[pending]:not([pinned]) :is(.tab-icon-stack, .tab-label-container) {
+    opacity: 0.5;
   }
   &[titlechanged] {
     .tab-icon-image {
@@ -103,7 +124,12 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
     }
     .tab-content { background-image: none !important; }
   }
+  &[dragtarget]:is([small-stack], [big-stack]) {
+    overflow: visible !important;
+  }
+  &:not([pinned]):not(:hover) .tab-close-button { visibility: collapse !important; }
 }
+/* tab background */
 .tab-background {
   background-image: none !important;
   background-clip: unset !important;
@@ -111,16 +137,18 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
   outline: none !important;
 
   &[multiselected]:not([selected]) {
-    --tab-background-color-selected: var(--pf-toolbarbutton-background-color-hover);
+    --tab-background-color-selected: var(--pf-toolbarbutton-background-color);
     --tab-box-shadow-selected: none;
+
+    #tabbrowser-tabs[orient="horizontal"] & {
+      outline: 1px solid var(--pf-border-color) !important;
+    }
+  }
+  &[dragover-groupTarget] {
+    background-color: color-mix(in srgb, var(--dragover-tab-group-color) 15%, transparent) !important;
   }
   &:not([selected], [multiselected]) {
     transition: background-color var(--pf-ts-15);
-  }
-  @media not -moz-pref("parfait.tabs.groups.fx-colors-on-folders") {
-    --dragover-tab-group-color: var(--pf-toolbarbutton-background-color-hover) !important;
-    --dragover-tab-group-color-pale: var(--dragover-tab-group-color) !important;
-    --dragover-tab-group-color-invert: var(--dragover-tab-group-color) !important;
   }
 }
 .tab-icon-image {
@@ -135,59 +163,61 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
 }
 .tab-close-button,
 .tab-audio-button {
+  outline: none !important;
   transition: scale var(--pf-ts-15);
 
   &:hover:active { scale: 0.9175; }
 }
-#tabbrowser-tabs[expanded] .tab-close-button {
-  border-radius: var(--pf-border-radius-sm) !important;
-}
-.tab-audio-button:not([activemedia-blocked]) {
-  background: no-repeat center var(--pf-icon-audio-fill-12);
-  fill: currentColor;
-  -moz-context-properties: fill;
-  --button-icon-fill: transparent;
+.tab-audio-button {
+  --button-border-radius: var(--pf-border-radius-sm) !important;
 
-  &[muted] {
-    background-image: var(--pf-icon-audio-mute-fill-12);
+  &:not([activemedia-blocked]) {
+    background: no-repeat center var(--pf-icon-audio-fill-12);
+    fill: currentColor;
+    -moz-context-properties: fill;
+    --button-icon-fill: transparent;
   }
+  &[muted] { background-image: var(--pf-icon-audio-mute-fill-12); }
 }
-.tab-icon-overlay[soundplaying] {
-  list-style-image: var(--pf-icon-audio-fill-12) !important;
-}
-.tab-icon-overlay[muted] {
-  list-style-image: var(--pf-icon-audio-mute-fill-12) !important;
-}
-/* tab animations */
-@media (prefers-reduced-motion: no-preference) {
-  #tabbrowser-tabs[orient="vertical"] .tab-stack {
-    transition: scale var(--pf-ts-15);
-    --pf-tab-select-scale: 0.985;
+.tab-icon-overlay {
+  outline: none !important;
+  box-shadow: none !important;
 
-    .tabbrowser-tab[pinned] & {
-      --pf-tab-select-scale: 0.9375;
+  &[soundplaying] { list-style-image: var(--pf-icon-audio-fill-12) !important; }
+  &[muted] { list-style-image: var(--pf-icon-audio-mute-fill-12) !important; }
+}
+/* tabs: animations */
+@media (prefers-reduced-motion: no-preference) {
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-stack {
+    transition: scale var(--pf-ts-15);
+
+    &:hover:active:not(:has(:is(.tab-audio-button, .tab-close-button):active)) {
+      scale: 0.985;
     }
-    &:hover:active:not(:has(.tab-audio-button:active, .tab-close-button:active)) { scale: var(--pf-tab-select-scale); }
+    .tabbrowser-tab[pinned] &:hover:active {
+      scale: 0.9375;
+    }
   }
   /* tab loading spinner */
-  .tab-throbber[busy] ~ .tab-icon-image[src]:not(:-moz-broken) {
-    display: flex !important;
-    border-radius: var(--border-radius-circle);
-    scale: 0.5;
-  }
   .tab-throbber {
-    animation: pf-tab-spinner-spin 1.3333s linear infinite;
-  }
-  .tab-throbber::before {
-    background-image: url("../icons/custom/spinner.svg") !important;
-    width: 2560px !important;
-    animation: tab-throbber-animation 5.3332s steps(160) infinite !important;
-    stroke: var(--pf-accent-primary-color);
-    opacity: 1 !important;
-    -moz-context-properties: stroke !important;
+    animation: pf-tab-spinner-rotate 1.3333s linear infinite;
+
+    &::before {
+      background-image: url("../icons/custom/spinner.svg") !important;
+      width: 2560px !important;
+      animation: tab-throbber-animation 5.3332s steps(160) infinite !important;
+      opacity: 1 !important;
+      stroke: var(--pf-accent-text-color);
+      -moz-context-properties: stroke !important;
+    }
+    &[busy] ~ .tab-icon-image[src]:not(:-moz-broken) {
+      display: flex !important;
+      border-radius: var(--border-radius-circle);
+      scale: 0.5;
+    }
   }
 }
-@keyframes pf-tab-spinner-spin {
+@keyframes pf-tab-spinner-rotate {
   to { rotate: 360deg; }
 }
 @keyframes pf-tab-icon-bounce {
@@ -195,26 +225,35 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
   50% { transform: translateY(-8px) scale(1.1); }
 }
 
+/* multiple tab drag */
+tab-split-view-wrapper[multiselected]:not([hasactivetab]),
+.tabbrowser-tab[multiselected]:not([selected]) {
+  --tab-dragover-transition: transform 0.01s var(--animation-easing-function) !important;
+}
+tab-split-view-wrapper[small-stack]::before,
+.tabbrowser-tab[small-stack] .tab-background {
+  box-shadow: var(--tab-box-shadow-selected), var(--pf-tab-drag-box-shadow-1) !important;
+}
+tab-split-view-wrapper[big-stack]::before,
+.tabbrowser-tab[big-stack] .tab-background {
+  box-shadow: var(--tab-box-shadow-selected), var(--pf-tab-drag-box-shadow-1), var(--pf-tab-drag-box-shadow-2) !important;
+}
+
 /* pinned tabs */
 #pinned-tabs-container[orient="vertical"] {
-  --tab-margin-inline-pinned-expanded: calc(var(--tab-margin-block) * 2);
-  --tab-pinned-min-width-expanded: calc(56px + var(--tab-margin-inline-pinned-expanded));
+  --tab-height-with-margin-padding: calc(var(--tab-min-height) + 2 * var(--tab-margin-block));
 
-  @media not -moz-pref("sidebar.visibility", "expand-on-hover") {
-    #tabbrowser-tabs[expanded] & {
-      margin-block: calc(var(--tab-margin-block) * -1);
-      --tab-min-height: var(--pf-tab-pinned-height);
-      --tab-height-with-margin-padding: calc(var(--tab-min-height) + (var(--tab-margin-inline-pinned-expanded) * 2));
-
-      .tab-background {
-        --tab-margin-block: var(--tab-margin-inline-pinned-expanded);
-        --tab-margin-inline-inner: var(--tab-margin-inline-pinned-expanded);
-      }
-    }
+  @container style(--pf-sidebar-expanded: 1) {
+    margin-block: calc((var(--tab-margin-block) / 2) * -1);
+    --tab-min-height: var(--pf-tab-pinned-height);
+    --tab-margin-block: calc(var(--tab-margin-block-vertical) * 2);
   }
-  .tabbrowser-tab:not(:hover) > .tab-stack > .tab-background:not([selected], [multiselected]) {
-    background-color: var(--pf-toolbarbutton-background-color) !important;
+  .tab-background[multiselected]:not([selected]) {
+    --tab-background-color-selected: var(--pf-toolbarbutton-background-color-active);
   }
+}
+.tabbrowser-tab[pinned]:not(:hover) .tab-background:not([selected], [multiselected]):not(:hover) {
+  background-color: var(--pf-toolbarbutton-background-color) !important;
 }
 #tabbrowser-tabs[orient="vertical"] #pinned-drop-indicator {
   display: flex !important;
@@ -222,8 +261,7 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
   transition: height var(--pf-ts-15) var(--pf-easing-sidebar) !important;
 
   &:not([visible]) {
-    opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
     height: 0 !important;
   }
 }
@@ -232,256 +270,251 @@ scrollbox[orient="vertical"][smoothscroll="true"] {
 .tab-context-line {
   opacity: 0.75;
 }
-#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid] {
   &:not([pinned]) .tab-context-line {
-    inset-inline-start: var(--tab-margin-inline-inner) !important;
     inset-inline-end: unset !important;
+    inset-inline-start: var(--tab-margin-inline-inner);
   }
   &[pinned] .tab-context-line {
     inset-block-start: unset !important;
     inset-block-end: var(--tab-margin-block);
   }
 }
-#tabbrowser-tabs[orient="horizontal"] .tab-context-line {
-  border-block-end: none !important;
-  --tab-context-line-inline-offset: var(--tab-border-radius);
-  --tab-context-line-block-offset: 0;
-}
 
 /* split tabs */
-tab-split-view-wrapper {
-  margin-inline: var(--tab-margin-overflow-clip) !important;
-  margin-block: var(--tab-margin-block);
-  padding: 0 !important;
-  gap: 3px !important;
-  transition: max-height, opacity, margin-left, background-color;
-  transition-duration: var(--pf-ts-15);
-  --pf-split-divider-border-color: var(--pf-border-color);
-  --split-view-tab-padding-inline: 0;
+#tabbrowser-tabs tab-split-view-wrapper {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  --split-view-padding-block: 0px !important;
+  --tab-margin-inline-inner: revert !important;
 
-  &:not([multiselected]:not([hasactivetab]))::before {
+  #tabbrowser-tabs[orient="vertical"] & {
+    margin-inline: var(--pf-tab-group-indent, 0px) 0 !important;
+    padding: var(--tab-margin-block) var(--tab-margin-inline-inner) !important;
+    --pf-split-view-tab-strip-inset: var(--tab-margin-inline-inner);
+  }
+  @container style(--pf-sidebar-expanded: 1) {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  /* st: background */
+  &::before {
     content: "";
-    width: 1px;
+    position: absolute;
+    inset: 0 var(--tab-margin-overflow-clip);
+    border-radius: var(--tab-border-radius);
+    z-index: -1;
+
+    @media -moz-pref("sidebar.verticalTabs") {
+      inset: var(--tab-margin-block) var(--pf-split-view-tab-strip-inset);
+    }
+  }
+  &:not([hasactivetab])::before {
+    transition: background-color var(--pf-ts-15);
+  }
+  &:not([hasactivetab], [multiselected]):hover::before {
+    background-color: var(--tab-background-color-hover);
+  }
+  &[hasactivetab]::before {
+    background-color: var(--tab-background-color-selected);
+    box-shadow: var(--tab-box-shadow-selected);
+  }
+  #tabbrowser-tabs[orient="horizontal"] &[dragover-groupTarget]:not([hasactivetab])::before {
+    background-color: color-mix(in srgb, var(--dragover-tab-group-color) 15%, transparent);
+  }
+  /* st: divider */
+  &:not([multiselected]:not([hasactivetab]))::after {
+    content: "";
     position: absolute;
     inset-inline-start: 50%;
     inset-block: calc((var(--tab-min-height) - var(--icon-size)) / 2);
-    background-color: var(--pf-split-divider-border-color);
+    width: 1px;
+    background-color: var(--pf-border-color);
+    pointer-events: none;
   }
   @media not -moz-pref("sidebar.visibility", "hide-sidebar") {
-    #tabbrowser-tabs[orient="vertical"]:not([expanded]) &::before {
-      width: calc(var(--tab-min-height) - var(--icon-size));
+    :root[sidebar-expand-on-hover] &::after,
+    #tabbrowser-tabs[orient="vertical"]:not([expanded]) &::after {
+      width: calc(100% - var(--icon-size) - (var(--split-view-tab-strip-inset) * 2));
       height: 1px;
       inset-block: 50% 0;
-      inset-inline: calc(var(--icon-size) / 2) 0;
+      inset-inline: calc((var(--icon-size) / 2) + var(--split-view-tab-strip-inset)) 0;
     }
   }
-  #tabbrowser-tabs[orient="horizontal"] & {
-    align-items: unset !important;
-  }
-  #tabbrowser-tabs[orient="horizontal"] tab-group[collapsed] &:not([hasactivetab]) {
-    margin-inline: 0 !important;
-  }
-  #tabbrowser-tabs[orient="vertical"] & {
-    margin-inline: var(--tab-margin-inline-inner) !important;
-  }
-  #tabbrowser-tabs[orient="vertical"][expanded] & {
-    grid-template-columns: 1fr 1fr !important;
-  }
-  &[hasactivetab] {
-    background-color: var(--tab-background-color-selected) !important;
-    box-shadow: var(--tab-box-shadow-selected);
-    --pf-split-divider-border-color: var(--pf-border-color-light);
+  /* st: tabs */
+  .tabbrowser-tab {
+    --tab-collapsed-background-width: var(--pf-tab-height) !important;
+    --tab-min-height: var(--pf-tab-height) !important;
+
+    @container style(--pf-sidebar-expanded: 1) {
+      overflow: clip !important;
+    }
   }
   .tab-background {
-    min-height: var(--tab-min-height) !important;
-    margin-inline: 0 !important;
-    --tab-box-shadow-selected: none;
+    box-shadow: none !important;
 
-    &:not([multiselected]) {
+    #tabbrowser-tabs[orient="horizontal"] &:not([selected]),
+    tab-split-view-wrapper[hasactivetab] & {
       background-color: transparent !important;
     }
   }
   .tab-stack {
-    border-inline-start: none !important;
-    border-block-end: none !important;
+    scale: 1 !important;
+    border: none !important;
   }
   .tab-content {
-    --space-medium: var(--pf-tab-icon-margin-inline-end);
+    padding-inline: calc(var(--tab-padding-inline) - var(--pf-split-view-tab-strip-inset, 0px)) !important;
   }
 }
 
 /* tab groups */
 #tabbrowser-tabs[orient="vertical"] {
-  tab-group {
-    /* tg: colors */
-    --pf-tab-group-folder-icon-background-color: color-mix(in srgb, var(--toolbar-background-color), var(--pf-contrast-color-invert) 95%);
-    --pf-tab-group-folder-icon-stroke-color: color-mix(in srgb, currentColor, var(--pf-contrast-color-invert) 10%);
-    --pf-tab-group-drag-background-color: color-mix(in srgb, var(--pf-accent-primary-color), transparent 80%);
-    --tab-group-line-color: var(--pf-tab-group-folder-icon-stroke-color) !important;
+  --pf-tab-group-folder-icon-width: 18px;
+  --pf-tab-group-folder-icon-margin-inline: calc((var(--tab-min-height) - var(--pf-tab-group-folder-icon-width)) / 2);
+  --pf-tab-group-label-mask-size: calc(var(--tab-icon-margin-inline-end) + var(--icon-size-xsmall) + 6px);
+  --pf-tab-group-dragover-color: color-mix(in srgb, var(--dragover-tab-group-color) 15%, transparent);
+  --tab-group-label-size: var(--tab-min-height) !important;
+  --tab-group-label-hover-inset: 0px !important;
 
-    @media -moz-pref("parfait.background.accent-color") {
-      --pf-tab-group-folder-icon-background-color: color-mix(in srgb, var(--pf-accent-color), var(--pf-contrast-color-invert) 92%);
-      --pf-tab-group-folder-icon-stroke-color: color-mix(in srgb, var(--pf-accent-color), var(--pf-contrast-color));
-      --pf-tab-group-drag-background-color: color-mix(in srgb, var(--pf-accent-color), transparent 70%);
-      --tab-group-line-color: color-mix(in srgb, var(--pf-accent-color), var(--pf-tab-group-folder-icon-stroke-color) 60%) !important;
+  @container style(--pf-sidebar-expanded: 1) {
+    :is(tab-group, .tabbrowser-tab) {
+      --pf-tab-group-overflow-mask: linear-gradient(to left, transparent var(--pf-tab-group-label-mask-size), var(--color-black) calc(var(--pf-tab-group-label-mask-size) + 1em));
+      --pf-tab-group-indent: var(--icon-size-medium);
+      --tab-group-line-thickness: 0;
     }
-    @media -moz-pref("parfait.tabs.groups.fx-colors-on-folders") {
-      --pf-tab-group-folder-icon-background-color: color-mix(in srgb, var(--tab-group-color), var(--pf-contrast-color-invert) 92%);
-      --pf-tab-group-folder-icon-stroke-color: color-mix(in srgb, var(--tab-group-color), var(--pf-contrast-color) 25%);
-      --pf-tab-group-drag-background-color: color-mix(in srgb, var(--tab-group-background-color), transparent 80%);
-      --pf-tab-group-text-color: var(--pf-tab-group-folder-icon-stroke-color);
-      --tab-group-line-color: var(--tab-group-background-color) !important;
-    }
-    /* tg: tabs */
-    & > .tabbrowser-tab {
-      margin-inline-start: 0 !important;
-
-      & > .tab-stack {
-        margin-inline-start: var(--pf-tab-group-indent-1, 0px);
-        transition: margin-top var(--pf-ts-15), opacity var(--pf-ts-15) !important;
-      }
-    }
-    tab-split-view-wrapper {
-      max-height: calc((var(--tab-min-height) + (var(--tab-margin-block) * 2)) * 2);
-      margin-inline-start: calc(var(--pf-tab-group-indent-1, 0px) + var(--tab-margin-inline-inner)) !important;
-    }
-    &[collapsed] > .tabbrowser-tab:not([selected]) {
-      display: unset !important;
-      pointer-events: none;
-
-      & > .tab-stack {
-        margin-top: calc((var(--tab-min-height) + (var(--tab-margin-block) * 2)) * -1);
-        opacity: 0;
-      }
-    }
-    &[collapsed] > tab-split-view-wrapper:not([hasactivetab]) {
-      display: grid !important;
-      pointer-events: none;
-      max-height: 0;
-      opacity: 0;
-      margin: 0;
-
-      & > .tab-stack { opacity: 1; }
-    }
-  }
-  #sidebar-container[hidden] &,
-  &[expanded] {
-    --pf-tab-group-padding-right: var(--tab-margin-inline-inner);
-    --pf-tab-group-overflow-mask: linear-gradient(to left, transparent, var(--color-black) 1em);
-    --pf-tab-group-indent-1: var(--pf-tab-group-indent);
-    --tab-group-line-thickness: 0;
+    .tab-group-label-hover-highlight::after { visibility: visible !important; }
   }
   .tab-group-label-container {
     margin: 0 !important;
     padding: var(--tab-margin-block) var(--tab-margin-inline-inner) !important;
 
-    tab-group:not([collapsed]) > &::after {
-      inset-block-start: var(--tab-margin-block) !important;
-    }
     &:has(.tab-group-label[dragover-groupTarget]) {
-      background-color: var(--pf-tab-group-drag-background-color);
+      background-color: var(--pf-tab-group-dragover-color);
     }
+    &::after { inset-block-start: var(--tab-margin-block) !important; }
   }
   .tab-group-label-hover-highlight {
-    margin: 0 !important;
-    padding-inline: 0 var(--pf-tab-group-padding-right, 0) !important;
+    position: relative;
+    margin-inline: 0 !important;
     border-radius: var(--tab-border-radius) !important;
     transition: background-color var(--pf-ts-15);
 
     &:hover {
-      background-color: var(--pf-toolbarbutton-background-color-hover);
+      background-color: var(--tab-background-color-hover);
     }
+    &::after {
+      content: url("chrome://global/skin/icons/arrow-right-12.svg");
+      position: absolute;
+      inset-inline-end: var(--tab-icon-margin-inline-end);
+      fill: currentColor;
+      fill-opacity: 0.35;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform var(--pf-ts-15);
+      -moz-context-properties: fill, fill-opacity;
+    }
+    tab-group[collapsed][hasactivetab] &::after {
+      transform: rotate(45deg);
+    }
+    tab-group[collapsed]:not([hasactivetab]):has(.tabbrowser-tab[soundplaying]):not(:hover) &::after {
+      content: var(--pf-icon-audio-fill-12);
+      fill-opacity: 0.75;
+      transition: none;
+    }
+    tab-group:not([collapsed]) &::after { transform: rotate(90deg); }
   }
   .tab-group-label {
     display: flex;
     align-items: center;
-    position: relative;
     width: 100% !important;
-    max-width: 100% !important;
-    height: var(--tab-min-height) !important;
+    max-width: unset !important;
     padding-inline: 0 !important;
-    line-height: unset !important;
-    background-color: transparent !important;
-    color: var(--pf-tab-group-text-color, var(--toolbox-text-color)) !important;
+    background: var(--pf-icon-tab-group-folder-back) no-repeat var(--pf-tab-group-folder-icon-margin-inline) center !important;
+    fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert));
+    color: var(--tab-text-color) !important;
     outline: none !important;
-    box-shadow: none !important;
+    border-radius: inherit !important;
     mask-image: var(--pf-tab-group-overflow-mask, none);
-    border-radius: var(--tab-border-radius) !important;
+    perspective: calc(var(--pf-tab-group-folder-icon-width) * 3);
+    perspective-origin: calc(var(--pf-tab-group-folder-icon-margin-inline) + (var(--pf-tab-group-folder-icon-width) / 2));
+    -moz-context-properties: fill;
 
     /* tg: folder icon */
     &::before {
       content: "";
-      min-width: 22px;
-      height: 22px;
-      margin-inline: calc((var(--tab-min-height) - 22px) / 2);
-      background: no-repeat 0 0 / 22px var(--pf-icon-tab-group-folder-back);
-      fill: var(--pf-tab-group-folder-icon-stroke-color);
-      transition: transform var(--pf-ts-25) var(--pf-easing-folder);
-      -moz-context-properties: fill;
-    }
-    &::after {
-      content: "";
-      width: 18px;
-      height: 14px;
-      position: absolute;
-      left: calc((var(--tab-min-height) - 18px) / 2);
-      margin-block-start: 4px;
+      min-width: var(--pf-tab-group-folder-icon-width);
+      height: calc(var(--pf-tab-group-folder-icon-width) - 6px);
+      margin-inline: var(--pf-tab-group-folder-icon-margin-inline);
+      margin-block-start: calc(var(--pf-tab-group-folder-icon-width) - 12px);
       border-radius: 3px;
-      background: var(--pf-tab-group-folder-icon-background-color) var(--pf-icon-tab-group-folder-dots) center no-repeat;
-      box-shadow: inset 0 0 0 1.5px var(--pf-tab-group-folder-icon-stroke-color);
-      fill: var(--pf-tab-group-folder-icon-stroke-color);
-      fill-opacity: 0;
-      transition: transform var(--pf-ts-25) var(--pf-easing-folder), fill-opacity var(--pf-ts-15);
-      -moz-context-properties: fill, fill-opacity;
+      background: color-mix(in srgb, light-dark(var(--tab-group-color-invert), var(--tab-group-color)), transparent 10%);
+      transform-origin: bottom center;
+      transition: transform var(--pf-ts-50) var(--pf-easing-folder);
     }
-    &:is([aria-expanded="true"], [dragover-groupTarget]) {
-      &::before { transform: skewX(16deg) scale(0.85); }
-      &::after { transform: skewX(-16deg) scale(0.85) translate(4.5px, 0px); }
+    &:is([aria-expanded="true"], [dragover-groupTarget])::before { transform: rotateX(-35deg); }
+  }
+  /* tg: tabs */
+  tab-group {
+    & > :is(.tabbrowser-tab, tab-split-view-wrapper) {
+      margin-inline-start: var(--pf-tab-group-indent, 0px) !important;
+
+      #tabbrowser-tabs[orient="vertical"][movingtab] &:not([dragtarget]) {
+        transition: var(--tab-dragover-transition);
+      }
     }
-    /* tg: folder status indicators */
-    tab-group[collapsed][hasactivetab] &::after {
-      fill-opacity: 1;
+    .tabbrowser-tab > .tab-stack {
+      transition: margin-block-start var(--pf-ts-15), opacity var(--pf-ts-15);
     }
-    tab-group[collapsed]:not([hasactivetab]):has(> .tabbrowser-tab[soundplaying]) &::after {
-      background-image: var(--pf-icon-audio-fill-12);
-      background-size: 8px;
-      fill-opacity: 1;
+  }
+  tab-group[collapsed] {
+    &:not([hasactivetab]) {
+      --tab-group-line-thickness: 0;
     }
+    .tabbrowser-tab:not([selected]) {
+      display: unset !important;
+      pointer-events: none;
+    }
+    & > :is(.tabbrowser-tab:not([selected]), tab-split-view-wrapper:not([hasactivetab])) .tab-stack {
+      margin-block-start: calc(var(--tab-height-with-margin-padding) * -1);
+      opacity: 0;
+    }
+    tab-split-view-wrapper:not([hasactivetab]) {
+      display: grid !important;
+      gap: 0 !important;
+      --tab-margin-block: 0px;
+
+      &::after { content: none; }
+    }
+    tab-split-view-wrapper[hasactivetab] .tab-stack { transition: none; }
+  }
+  :is(.tabbrowser-tab, tab-split-view-wrapper)[dragover-groupTarget] {
+    background-color: var(--pf-tab-group-dragover-color) !important;
+
+    .tab-background { background-color: transparent !important; }
   }
 }
-#tabbrowser-tabs[orient="horizontal"] {
-  tab-group {
-    --tab-group-line-thickness: 1px;
-    --tab-group-line-toolbar-border-distance: 3px;
-  }
-  .tab-group-label {
-    background-color: color-mix(in srgb, var(--tab-group-color), transparent var(--pf-tab-group-background-alpha)) !important;
-    color: var(--tab-group-color) !important;
-    border-radius: var(--tab-border-radius) !important;
-    --pf-tab-group-background-alpha: 87%;
-    --tab-group-label-size: var(--tab-group-label-height);
-    --tab-group-label-height: calc(var(--tab-min-height) - var(--pf-navbar-padding-block));
+#tabbrowser-tabs[orient="horizontal"] .tab-group-label {
+  background-color: color-mix(in srgb, var(--tab-group-color), transparent var(--pf-tab-group-background-alpha)) !important;
+  color: var(--tab-group-color) !important;
+  border-radius: var(--tab-border-radius) !important;
+  transition: background-color var(--pf-ts-15) !important;
+  --pf-tab-group-background-alpha: 87%;
 
-    &:hover {
-      --pf-tab-group-background-alpha: 80%;
-    }
+  tab-group[label="​"] &::before {
+    content: var(--pf-icon-tab-group-folder-12);
+    fill: var(--tab-group-color);
+    -moz-context-properties: fill;
   }
-  tab-group > tab-split-view-wrapper::after {
-    content: "";
-    height: var(--tab-group-line-thickness);
-    position: absolute;
-    border-bottom: 1px solid var(--tab-group-line-color);
-    inset-inline: calc(var(--tab-margin-overflow-clip) * -1);
-    inset-block-end: calc((var(--tab-group-line-thickness) + var(--tab-group-line-toolbar-border-distance)) * -1) !important;
-  }
-  tab-split-view-wrapper .tab-group-line { display: none !important; }
+  &:hover { --pf-tab-group-background-alpha: 80%; }
 }
 .tab-group-overflow-count-container { display: none !important; }
 
 /* tab notes */
-#tabbrowser-tabs:is([orient="horizontal"], [expanded]) .tabbrowser-tab[tab-note]:not([pinned]) {
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[tab-note]:not([pinned]) {
   --tab-min-width-extra-icons: 0px !important;
-
-  .tab-note-icon-overlay { display: revert !important; }
+}
+.tabbrowser-tab[tab-note]:not([pinned]) .tab-note-icon-overlay {
+  display: revert !important;
 }
 .tab-note-icon { display: none; }

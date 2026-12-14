@@ -285,9 +285,8 @@
   /* sr: tab group */
   .urlbarView-tab-group-container {
     max-width: 100px !important;
-    background-image: var(--pf-icon-tabs);
-    background-size: 14px;
-    background-position: 6px center !important;
+    background: var(--pf-icon-tab-group-folder-12) no-repeat 6px center, color-mix(in srgb, var(--tab-group-color) 15%, transparent) !important;
+    color: var(--tab-group-color) !important;
     -moz-context-properties: fill;
 
     .urlbarView-tab-group-label-full {
@@ -296,9 +295,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-    #navigator-toolbox[tabs-hidden] & {
-      background-image: url("chrome://global/skin/icons/folder.svg");
     }
     .urlbarView-tab-group-label-short { display: none; }
   }
