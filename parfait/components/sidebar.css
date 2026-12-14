@@ -291,6 +291,7 @@ sidebar-main {
     #pinned-drop-indicator-text {
       display: flex !important;
     }
+    tab-split-view-wrapper .tab-content,
     .tabbrowser-tab[pinned],
     .tab-background {
       width: unset !important;
@@ -321,11 +322,6 @@ sidebar-main {
     }
     tab-split-view-wrapper {
       align-self: unset !important;
-
-      .tab-content {
-        width: unset !important;
-        padding-inline: var(--tab-icon-margin-inline-end) !important;
-      }
     }
     .tab-group-label {
       font-size-adjust: unset !important;
