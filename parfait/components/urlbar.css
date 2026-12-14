@@ -302,6 +302,14 @@
   &:is([dynamicType="calculator"], [dynamicType="unitConversion"]) {
     min-height: calc(var(--urlbarview-row-min-height) + 2 * var(--urlbarview-row-extra-padding-block));
   }
+  /* sr: actions */
+  .urlbarView-action-btn[data-action^="tabgroup-"] {
+    background-color: color-mix(in srgb, var(--tab-group-background-color), transparent var(--pf-tab-group-background-alpha)) !important;
+    color: var(--tab-group-color) !important;
+    --pf-tab-group-background-alpha: 87%;
+
+    &:hover { --pf-tab-group-background-alpha: 80%; }
+  }
   /* sr: icons */
   .urlbarView-favicon {
     &[src^="chrome://"] {
@@ -319,6 +327,10 @@
       mask-image: none !important;
     }
     .urlbarView-type-icon { display: none !important; }
+  }
+  .urlbarView-action-btn > img[src="chrome://browser/skin/tabbrowser/tab-groups.svg"] {
+    content: var(--pf-icon-tab-group-folder-12) !important;
+    --icon-size-small: var(--icon-size-xsmall);
   }
 }
 .urlbarView-action, .urlbarView-switchToTab-accessory {
