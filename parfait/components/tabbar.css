@@ -272,12 +272,10 @@ tab-split-view-wrapper[big-stack]::before,
 }
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid] {
   &:not([pinned]) .tab-context-line {
-    inset-inline-end: unset !important;
-    inset-inline-start: var(--tab-margin-inline-inner);
+    inset-inline: var(--tab-margin-inline-inner) auto !important;
   }
   &[pinned] .tab-context-line {
-    inset-block-start: unset !important;
-    inset-block-end: var(--tab-margin-block);
+    inset-block: auto var(--tab-margin-block) !important;
   }
 }
 
