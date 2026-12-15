@@ -277,6 +277,19 @@ tab-split-view-wrapper[big-stack]::before,
   &[pinned] .tab-context-line {
     inset-block: auto var(--tab-margin-block) !important;
   }
+  tab-split-view-wrapper &:not([pinned]) .tab-context-line {
+    inset-inline: 0 !important;
+
+    @container style(--pf-sidebar-expanded: 1) {
+      width: var(--tab-context-line-short-length) !important;
+      height: 0 !important;
+      margin-inline: auto !important;
+      inset-block: auto 0 !important;
+      border-block: calc(var(--tab-context-line-thickness) / 2) solid transparent !important;
+      border-inline: none !important;
+      border-radius: var(--tab-context-line-thickness) var(--tab-context-line-thickness) 0 0 !important;
+    }
+  }
 }
 
 /* split tabs */
